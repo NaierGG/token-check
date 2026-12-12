@@ -59,7 +59,7 @@ https://naiergg.github.io/token-check/         (GitHub Pages, /docs)
 
 **Video**
 ```
-https://youtu.be/M8YKd9E4EyA   (unlisted, 1:25, captions burned in; source file docs/demo-video.mp4)
+https://youtu.be/M8YKd9E4EyA   (public, 1:25, captions burned in; source file docs/demo-video.mp4)
 ```
 
 **Track** — `Long Tail: Consumer Apps with Coingecko Data`
@@ -75,5 +75,5 @@ https://youtu.be/M8YKd9E4EyA   (unlisted, 1:25, captions burned in; source file 
 | Solana used meaningfully | ✅ every price and reserve is a Solana pool's state; links to the exact pool and mint on GeckoTerminal/Solscan |
 | simple interface, no jargon | ✅ one sentence + three numbers; warnings in plain words |
 | attribution where shown | ✅ page footer and every result |
-| demo video ≤3 min | ✅ 1:25 (unlisted, https://youtu.be/M8YKd9E4EyA) |
+| demo video ≤3 min | ✅ 1:25 (public, https://youtu.be/M8YKd9E4EyA) |
 | one project, one track | ✅ separate repo; different question from the author's other entries |

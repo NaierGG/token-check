@@ -15,7 +15,7 @@ Built for the person who has just heard about a token in a group chat and is abo
 | Runtime | Python 3.10+ standard library only. No dependencies |
 | Data | CoinGecko API (Onchain / GeckoTerminal) |
 | Live | https://naiergg.github.io/token-check/ (self-contained: no server, no key, no network) |
-| Demo video | https://youtu.be/M8YKd9E4EyA (unlisted, 1:25) |
+| Demo video | https://youtu.be/M8YKd9E4EyA (public, 1:25) |
 
 ---
 
