@@ -1,5 +1,5 @@
 {
- "captured_at": "2026-12-12T16:46:51Z",
+ "captured_at": "2026-12-12T16:51:13Z",
  "tokens": [
   {
    "symbol": "SOL",
@@ -15,8 +15,7 @@
    "mint_authority_live": true,
    "traders_24h": 9335,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time.",
-    "The ten biggest wallets hold 60% of the supply, so one seller can move the price."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
@@ -120,8 +119,7 @@
    "mint_authority_live": true,
    "traders_24h": 11965,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time.",
-    "The ten biggest wallets hold 60% of the supply, so one seller can move the price."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
@@ -587,7 +585,7 @@
    "mint_authority_live": true,
    "traders_24h": 685,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/Hp53XEtt4S8SvPCXarsLSdGfZBuUr5mMmZmX2DRNXQKp",
@@ -742,8 +740,7 @@
    "mint_authority_live": true,
    "traders_24h": 4650,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time.",
-    "The ten biggest wallets hold 77% of the supply, so one seller can move the price."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
@@ -847,8 +844,7 @@
    "mint_authority_live": true,
    "traders_24h": 17186,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time.",
-    "The ten biggest wallets hold 62% of the supply, so one seller can move the price."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
@@ -1003,7 +999,7 @@
    "mint_authority_live": true,
    "traders_24h": 566,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/GTHKH8s82ZR8GTSFZ1dUu6wfdxhy59wpMShxzG5zjiPm",
@@ -1159,7 +1155,7 @@
    "mint_authority_live": true,
    "traders_24h": 7968,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza",
@@ -1415,7 +1411,7 @@
    "mint_authority_live": false,
    "traders_24h": 6354,
    "warnings": [
-    "The ten biggest wallets hold 80% of the supply, so one seller can move the price."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/3wijQvPKm6jHQrAkfPpok5o8WjCWPm1DGG17NmeW8q1w",
@@ -1517,7 +1513,7 @@
    "mint_authority_live": true,
    "traders_24h": 5154,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v",
@@ -1880,8 +1876,7 @@
    "mint_authority_live": true,
    "traders_24h": 1880,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time.",
-    "The ten biggest wallets hold 83% of the supply, so one seller can move the price."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2",
@@ -2347,7 +2342,7 @@
    "mint_authority_live": true,
    "traders_24h": 1039,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
@@ -2556,8 +2551,7 @@
    "mint_authority_live": true,
    "traders_24h": 949,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time.",
-    "The ten biggest wallets hold 66% of the supply, so one seller can move the price."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/5KXE8RMF7iW9Ptn665AHfzsMFjYb4LV2Ta8eZEtsTwWC",
@@ -3023,7 +3017,7 @@
    "mint_authority_live": true,
    "traders_24h": 5000,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/3XLkRVg69AgwKAbnSjJpm3PB4QgVeXFEjiXfw5shWMBT",
@@ -4052,7 +4046,7 @@
    "mint_authority_live": true,
    "traders_24h": 895,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
@@ -4205,7 +4199,7 @@
    "mint_authority_live": true,
    "traders_24h": 222,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
@@ -4307,8 +4301,7 @@
    "mint_authority_live": true,
    "traders_24h": 751,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time.",
-    "The ten biggest wallets hold 60% of the supply, so one seller can move the price."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/FnzKY6x7entQ1eR3D225dQyT7ybfka4PskBMQhb8L3CC",
@@ -5494,8 +5487,7 @@
    "mint_authority_live": true,
    "traders_24h": 181,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time.",
-    "The ten biggest wallets hold 51% of the supply, so one seller can move the price."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/93tjgwff5Ac5ThyMi8C4WejVVQq4tuMeMuYW1LEYZ7bu",
@@ -5699,7 +5691,7 @@
    "mint_authority_live": true,
    "traders_24h": 98,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
@@ -8957,7 +8949,7 @@
    "mint_authority_live": true,
    "traders_24h": 247,
    "warnings": [
-    "The creator can still mint more of this token — new supply can be created at any time."
+    "A large, widely held token — the risk in a trade here is price, not the token's settings."
    ],
    "links": {
     "geckoterminal": "https://www.geckoterminal.com/solana/pools/HGRvEZF83Hm2x5HoVx9ec2cBiAjTmWFHK6VCUPLH4yDY",
