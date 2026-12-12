@@ -15,6 +15,7 @@ Built for the person who has just heard about a token in a group chat and is abo
 | Runtime | Python 3.10+ standard library only. No dependencies |
 | Data | CoinGecko API (Onchain / GeckoTerminal) |
 | Live | https://naiergg.github.io/token-check/ (self-contained: no server, no key, no network) |
+| Demo video | https://youtu.be/M8YKd9E4EyA (unlisted, 1:25) |
 
 ---
 
@@ -99,6 +100,17 @@ out/snapshot.json  every demo token with its costs
 docs/index.html    the app, deployable as-is
 tests/          the arithmetic and the wording
 ```
+
+## Screenshots
+
+| | |
+|---|---|
+| ![A $1,000 buy of Punch](screenshots/01-card.png) | ![The demo set](screenshots/02-table.png) |
+| A $1,000 buy into a $109k pool — the sentence, the three numbers, the token's own settings | All 185 tokens at the size you pick, sortable by what the buy costs |
+| ![A $50 buy of DUBS](screenshots/03-thin-pool.png) | ![Attribution](screenshots/04-attribution.png) |
+| $50 into a $1.6k pool costs 6.67% — the pool is too thin for the trade | Attribution on the page and full text of how the number is produced |
+
+Live: https://naiergg.github.io/token-check/ · Video: https://youtu.be/M8YKd9E4EyA
 
 ## Tests
 
