@@ -14,7 +14,7 @@ Built for the person who has just heard about a token in a group chat and is abo
 | Demo set | 185 Solana tokens, priced at $50 / $250 / $1,000 |
 | Runtime | Python 3.10+ standard library only. No dependencies |
 | Data | CoinGecko API (Onchain / GeckoTerminal) |
-| Demo page | self-contained: no server, no key, no network |
+| Live | https://naiergg.github.io/token-check/ (self-contained: no server, no key, no network) |
 
 ---
 
