@@ -113,6 +113,11 @@ def plain_sentence(token: str, trade: Trade, volume_24h: float, pool_usd: float)
     if volume_24h <= 0:
         return text + " The pool has not traded today."
     share = trade.usd / volume_24h * 100
+    # A trade is not "small" if the buy itself moves the price, however little of the day it is.
+    if impact >= 1.0:
+        if share >= 0.5:
+            return text + f" It is {share:.0f}% of what this pool traded today, and the pool is small enough that the buy itself moves the price."
+        return text + " The pool is small enough that the buy itself moves the price."
     if share < 0.5:
         return text + " For this pool it is a small trade."
     if share < 20:

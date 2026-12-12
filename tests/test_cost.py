@@ -66,6 +66,13 @@ class Wording(unittest.TestCase):
         text = cost.plain_sentence("TEST", self.trade, volume_24h=300.0, pool_usd=500_000.0)
         self.assertIn("getting out could take a while", text.lower())
 
+    def test_a_trade_that_moves_the_price_is_not_called_small(self):
+        big = cost.trade_cost(2_000.0, 100_000.0, 400_000.0, 0.25, 0.0025, "pumpswap")
+        self.assertGreater(big.impact_pct, 0.01)
+        text = cost.plain_sentence("TEST", big, volume_24h=10_000_000.0, pool_usd=500_000.0)
+        self.assertNotIn("small trade", text)
+        self.assertIn("moves the price", text)
+
     def test_a_dead_pool_says_so(self):
         text = cost.plain_sentence("TEST", self.trade, volume_24h=0.0, pool_usd=500_000.0)
         self.assertIn("has not traded today", text)
