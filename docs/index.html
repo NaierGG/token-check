@@ -77,7 +77,7 @@
 
   <div class="how" id="how"></div>
 
-  <h2>Everything in the demo set</h2>
+  <h2>Everything in the demo set <button id="all" style="background:#10151d;border:1px solid #1e2836;color:#93a1b1;border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;margin-left:10px;text-transform:none;letter-spacing:0">show all 185</button></h2>
   <table>
     <thead><tr>
       <th data-sort="symbol">token</th><th data-sort="price_usd">price</th>
@@ -137,7 +137,8 @@ function renderRows(){
     if (typeof va === "string") return sortDir * va.localeCompare(vb);
     return sortDir * ((va ?? 0) - (vb ?? 0));
   });
-  document.getElementById("rows").innerHTML = rows.map(t => {
+  const shown = window.__all ? rows : rows.slice(0, 25);
+  document.getElementById("rows").innerHTML = shown.map(t => {
     const c = t.costs[size] || {};
     return `<tr class="row" data-symbol="${t.symbol}">
       <td><b>${t.symbol}</b> <span style="color:var(--faint);font-size:12px">${t.name || ""}</span></td>
@@ -154,6 +155,7 @@ function renderRows(){
 }
 
 let sortKey = "volume_24h_usd", sortDir = -1;
+document.getElementById("all").addEventListener("click", () => { window.__all = true; renderRows(); });
 document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
   const k = th.dataset.sort;
   sortDir = sortKey === k ? -sortDir : (k === "symbol" ? 1 : -1);
