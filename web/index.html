@@ -81,7 +81,7 @@
   <table>
     <thead><tr>
       <th data-sort="symbol">token</th><th data-sort="price_usd">price</th>
-      <th data-sort="impact">cost of a $50 buy</th><th data-sort="round">cost to exit</th>
+      <th data-sort="buy">cost of a <span id="thsize">$50</span> buy</th><th data-sort="round">cost to exit</th>
       <th data-sort="reserve_usd">in the pool</th><th data-sort="volume_24h_usd">traded today</th>
     </tr></thead>
     <tbody id="rows"></tbody>
@@ -130,7 +130,7 @@ function renderCard(){
 function renderRows(){
   const rows = DATA.tokens.slice().sort((a,b) => {
     const key = sortKey;
-    const val = t => key === "impact" ? (t.costs[size]?.impact_pct ?? 9)
+    const val = t => key === "buy" ? (t.costs[size]?.impact_pct ?? 9) + (t.costs[size]?.fee_pct ?? 0)
               : key === "round" ? (t.costs[size]?.exit_pct ?? -9)
               : t[key];
     const va = val(a), vb = val(b);
@@ -143,7 +143,7 @@ function renderRows(){
     return `<tr class="row" data-symbol="${t.symbol}">
       <td><b>${t.symbol}</b> <span style="color:var(--faint);font-size:12px">${t.name || ""}</span></td>
       <td>$${t.price_usd < 0.001 ? t.price_usd.toExponential(1) : t.price_usd.toPrecision(4)}</td>
-      <td class="${(c.impact_pct ?? 0) > 0.02 ? 'bad' : ''}">${pctv(c.impact_pct)}</td>
+      <td class="${(c.impact_pct == null ? 0 : c.impact_pct + (c.fee_pct ?? 0)) > 0.02 ? 'bad' : ''}">${c.impact_pct == null ? "—" : pctv(c.impact_pct + (c.fee_pct ?? 0))}</td>
       <td>${pctv(Math.abs(c.exit_pct ?? 0))}</td>
       <td>${usd(t.reserve_usd)}</td>
       <td>${usd(t.volume_24h_usd)}</td></tr>`;
@@ -166,6 +166,7 @@ document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click"
   document.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
   chip.classList.add("on");
   size = chip.dataset.usd;
+  document.getElementById("thsize").textContent = chip.textContent;
   renderCard(); renderRows();
 }));
 
