@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Check — what a trade actually costs</title>
+<style>
+  :root{--bg:#080a0e;--panel:#10151d;--line:#1e2836;--text:#eef3f8;--dim:#93a1b1;--faint:#5f6b7b;
+        --good:#3fb950;--warn:#d29922;--bad:#f85149;--acc:#66b3ff;
+        --mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#152033 0%,#080a0e 55%);color:var(--text);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;min-height:100vh}
+  a{color:var(--acc)}
+  .wrap{max-width:820px;margin:0 auto;padding:44px 22px 90px}
+  h1{font-size:34px;margin:0;letter-spacing:-.8px}
+  .sub{color:var(--dim);margin-top:8px;font-size:15px}
+  .search{margin-top:28px;position:relative}
+  input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--text);
+        padding:18px 20px;font-size:19px;outline:none}
+  input:focus{border-color:#2f4a6b;box-shadow:0 0 0 3px #16283d}
+  .suggest{position:absolute;left:0;right:0;top:64px;background:#0d131b;border:1px solid var(--line);
+           border-radius:12px;overflow:hidden;z-index:5;display:none}
+  .suggest div{padding:12px 18px;cursor:pointer;border-bottom:1px solid #141c26;display:flex;justify-content:space-between}
+  .suggest div:hover{background:#131c27}
+  .suggest span{color:var(--faint);font-size:13px}
+  .amounts{display:flex;gap:10px;margin:18px 0 6px;align-items:center;flex-wrap:wrap}
+  .chip{background:var(--panel);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:8px 16px;
+        cursor:pointer;font-size:14.5px}
+  .chip.on{background:#16324f;border-color:#2b5b8a;color:#fff}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:22px}
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .tok{font-size:26px;font-weight:600;letter-spacing:-.4px}
+  .tok small{color:var(--faint);font-size:13px;font-weight:400;font-family:var(--mono);margin-left:8px}
+  .sentence{font-size:21px;line-height:1.55;margin:18px 0 4px;color:#eaf1f8}
+  .sentence b{color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .cell{background:#0b1118;border:1px solid #18212d;border-radius:12px;padding:14px}
+  .cell .k{color:var(--faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .cell .v{font-size:24px;font-weight:650;margin-top:5px;font-variant-numeric:tabular-nums}
+  .cell .n{color:var(--dim);font-size:12px;margin-top:3px}
+  .warn{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+  .warn div{background:#1a1208;border:1px solid #3a2b12;border-radius:10px;padding:11px 14px;color:#f0d9b5;font-size:14.5px}
+  .links{margin-top:18px;font-size:13.5px;color:var(--faint)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  th{text-align:right;color:var(--faint);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;
+     padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:9px 10px;border-bottom:1px solid #121a24;text-align:right;font-variant-numeric:tabular-nums}
+  tr.row{cursor:pointer}
+  tr.row:hover{background:#0e151f}
+  .how{margin-top:34px;color:var(--dim);font-size:14px}
+  .how b{color:var(--text)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:38px 0 6px}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;color:var(--faint);font-size:12.5px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}.sentence{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Trade Check</h1>
+  <div class="sub">What a trade actually costs — before you buy, not after.</div>
+
+  <div class="search">
+    <input id="q" placeholder="Type a token name or symbol — SOL, BONK, PUNCH…" autocomplete="off">
+    <div class="suggest" id="suggest"></div>
+  </div>
+
+  <div class="amounts">
+    <span style="color:var(--faint);font-size:14px">Trade size</span>
+    <div class="chip on" data-usd="50">$50</div>
+    <div class="chip" data-usd="250">$250</div>
+    <div class="chip" data-usd="1000">$1,000</div>
+  </div>
+
+  <div class="card" id="card"></div>
+
+  <div class="how" id="how"></div>
+
+  <h2>Everything in the demo set</h2>
+  <table>
+    <thead><tr>
+      <th data-sort="symbol">token</th><th data-sort="price_usd">price</th>
+      <th data-sort="impact">cost of a $50 buy</th><th data-sort="round">cost to exit</th>
+      <th data-sort="reserve_usd">in the pool</th><th data-sort="volume_24h_usd">traded today</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+let size = "50";
+let current = DATA.tokens.find(t => t.symbol === "SOL") || DATA.tokens[0];
+
+const usd = v => v == null ? "—" : v >= 1e9 ? "$" + (v/1e9).toFixed(2) + "B" : v >= 1e6 ? "$" + (v/1e6).toFixed(2) + "M"
+             : v >= 1e3 ? "$" + (v/1e3).toFixed(1) + "k" : "$" + Math.round(v);
+const pctv = (v, d=2) => v == null ? "—" : (v*100).toFixed(d) + "%";
+const money = v => "$" + (Math.abs(v) < 0.01 ? v.toFixed(4) : v.toFixed(2));
+
+function renderCard(){
+  const t = current; if (!t) return;
+  const c = t.costs[size] || t.costs["50"];
+  const share = t.volume_24h_usd > 0 ? c.usd / t.volume_24h_usd * 100 : null;
+  document.getElementById("card").innerHTML = `
+    <div class="head">
+      <div class="tok">${t.name || t.symbol}<small>${t.symbol} · ${t.venue}</small></div>
+      <div style="color:var(--faint);font-size:13px">$${t.price_usd < 0.001 ? t.price_usd.toExponential(2) : t.price_usd.toPrecision(6)}</div>
+    </div>
+    <div class="sentence">${c.sentence || "This token's pool is too small to price a trade honestly."}</div>
+    <div class="grid">
+      <div class="cell"><div class="k">what the buy costs</div><div class="v">${pctv(c.impact_pct)}</div>
+        <div class="n">for a ${usd(c.usd)} buy${c.approximate ? " · estimate (this is a concentrated pool)" : ""}</div></div>
+      <div class="cell"><div class="k">cost to get back out</div><div class="v">${pctv(Math.abs(c.exit_pct))}</div>
+        <div class="n">about ${money(Math.abs(c.dollars_lost))} on a ${usd(c.usd)} exit</div></div>
+      <div class="cell"><div class="k">money in the pool</div><div class="v">${usd(t.reserve_usd)}</div>
+        <div class="n">${share == null ? "hasn't traded today" : "your trade is " + share.toFixed(1) + "% of today's trading"}</div></div>
+    </div>
+    <div class="warn">${t.warnings.map(w => `<div>${w}</div>`).join("")}</div>
+    <div class="links">
+      ${t.holders ? t.holders.toLocaleString() + " wallets hold it · " : ""}
+      ${t.traders_24h ? t.traders_24h.toLocaleString() + " traded it today · " : ""}
+      <a href="${t.links.geckoterminal}" target="_blank" rel="noopener">see the pool ↗</a> ·
+      <a href="${t.links.solscan}" target="_blank" rel="noopener">see the token ↗</a>
+    </div>`;
+}
+
+function renderRows(){
+  const rows = DATA.tokens.slice().sort((a,b) => {
+    const key = sortKey;
+    const val = t => key === "impact" ? (t.costs[size]?.impact_pct ?? 9)
+              : key === "round" ? (t.costs[size]?.exit_pct ?? -9)
+              : t[key];
+    const va = val(a), vb = val(b);
+    if (typeof va === "string") return sortDir * va.localeCompare(vb);
+    return sortDir * ((va ?? 0) - (vb ?? 0));
+  });
+  document.getElementById("rows").innerHTML = rows.map(t => {
+    const c = t.costs[size] || {};
+    return `<tr class="row" data-symbol="${t.symbol}">
+      <td><b>${t.symbol}</b> <span style="color:var(--faint);font-size:12px">${t.name || ""}</span></td>
+      <td>$${t.price_usd < 0.001 ? t.price_usd.toExponential(1) : t.price_usd.toPrecision(4)}</td>
+      <td class="${(c.impact_pct ?? 0) > 0.02 ? 'bad' : ''}">${pctv(c.impact_pct)}</td>
+      <td>${pctv(Math.abs(c.exit_pct ?? 0))}</td>
+      <td>${usd(t.reserve_usd)}</td>
+      <td>${usd(t.volume_24h_usd)}</td></tr>`;
+  }).join("");
+  document.querySelectorAll("tr.row").forEach(tr => tr.addEventListener("click", () => {
+    const t = DATA.tokens.find(x => x.symbol === tr.dataset.symbol);
+    if (t) { current = t; renderCard(); window.scrollTo({top: 0, behavior: "smooth"}); }
+  }));
+}
+
+let sortKey = "volume_24h_usd", sortDir = -1;
+document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.sort;
+  sortDir = sortKey === k ? -sortDir : (k === "symbol" ? 1 : -1);
+  sortKey = k; renderRows();
+}));
+
+document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
+  chip.classList.add("on");
+  size = chip.dataset.usd;
+  renderCard(); renderRows();
+}));
+
+const input = document.getElementById("q");
+const suggest = document.getElementById("suggest");
+function matches(q){
+  q = q.trim().toLowerCase();
+  if (!q) return [];
+  return DATA.tokens.filter(t => (t.symbol || "").toLowerCase().includes(q) || (t.name || "").toLowerCase().includes(q)).slice(0, 6);
+}
+input.addEventListener("input", () => {
+  const list = matches(input.value);
+  if (!list.length) { suggest.style.display = "none"; return; }
+  suggest.style.display = "block";
+  suggest.innerHTML = list.map(t => `<div data-symbol="${t.symbol}"><b>${t.symbol}</b> <span>${t.name || ""} · ${usd(t.reserve_usd)} pool</span></div>`).join("");
+  suggest.querySelectorAll("div").forEach(d => d.addEventListener("mousedown", () => {
+    const t = DATA.tokens.find(x => x.symbol === d.dataset.symbol);
+    current = t; input.value = t.symbol; suggest.style.display = "none"; renderCard();
+  }));
+});
+input.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const list = matches(input.value);
+  if (list.length) { current = list[0]; input.value = list[0].symbol; suggest.style.display = "none"; renderCard(); }
+});
+document.addEventListener("click", e => { if (!e.target.closest(".search")) suggest.style.display = "none"; });
+
+document.getElementById("how").innerHTML = `
+  <b>How this is calculated.</b> We price your trade against the deepest liquidity pool for the token
+  on Solana, using that pool's real reserves: a constant-product buy, the venue's fee, and the sell
+  back into the pool the buy just moved. "Money in the pool" and "traded today" are measured, not
+  modelled. Concentrated pools (Orca, Raydium CLMM, Meteora) are priced as if full-range, so their
+  estimate is conservative near the current price. Snapshot: ${DATA.captured_at}.`;
+
+document.getElementById("foot").innerHTML =
+  `Data provided by <a href="https://www.coingecko.com/en/api">CoinGecko</a> · On-chain data provided by ` +
+  `<a href="https://www.geckoterminal.com">GeckoTerminal</a> · this page carries its own data: it needs no key and no server. ` +
+  `For any token not in the demo set, run <span style="font-family:var(--mono)">python3 -m tradecheck check &lt;token&gt;</span>.`;
+
+renderCard(); renderRows();
+input.value = current.symbol;
+</script>
+</body>
+</html>
