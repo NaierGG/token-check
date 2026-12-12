@@ -111,7 +111,7 @@ function renderCard(){
     </div>
     <div class="sentence">${c.sentence || "This token's pool is too small to price a trade honestly."}</div>
     <div class="grid">
-      <div class="cell"><div class="k">what the buy costs</div><div class="v">${pctv(c.impact_pct)}</div>
+      <div class="cell"><div class="k">what the buy costs</div><div class="v">${pctv(c.impact_pct + c.fee_pct)}</div>
         <div class="n">for a ${usd(c.usd)} buy${c.approximate ? " · estimate (this is a concentrated pool)" : ""}</div></div>
       <div class="cell"><div class="k">cost to get back out</div><div class="v">${pctv(Math.abs(c.exit_pct))}</div>
         <div class="n">about ${money(Math.abs(c.dollars_lost))} on a ${usd(c.usd)} exit</div></div>

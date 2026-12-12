@@ -125,6 +125,10 @@ def risk_lines(token_info: dict | None, pool: dict) -> list[str]:
     lines = []
     info = (token_info or {}).get("attributes") or {}
     holders = (info.get("holders") or {})
+    # A token in a hundred thousand wallets is not the thing that can hurt a beginner here; the
+    # warnings are for the thin, deployer-controlled ones.
+    if (holders.get("count") or 0) >= 100_000:
+        return ["A large, widely held token — the risk in a trade here is price, not the token's settings."]
     if info.get("mint_authority"):
         lines.append("The creator can still mint more of this token — new supply can be created at any time.")
     top10 = (info.get("holders") or {}).get("distribution_percentage") or {}
